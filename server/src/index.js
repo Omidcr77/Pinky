@@ -1,6 +1,9 @@
 import cors from "cors";
 import express from "express";
+import fs from "node:fs";
 import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { Server } from "socket.io";
 import { initDb } from "./db.js";
 import {
@@ -24,6 +27,8 @@ import { disconnectPlayer } from "./gameLogic.js";
 import { loadGame, persistPlayer, saveGame } from "./store.js";
 
 const PORT = process.env.PORT || 4000;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientDistPath = path.resolve(__dirname, "../../client/dist");
 await initDb();
 
 const app = express();
@@ -213,6 +218,11 @@ io.on("connection", (socket) => {
     emitRoom(state, "game:joined");
   });
 });
+
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.get("*", (_req, res) => res.sendFile(path.join(clientDistPath, "index.html")));
+}
 
 server.listen(PORT, () => {
   console.log(`Pinki server listening on http://localhost:${PORT}`);

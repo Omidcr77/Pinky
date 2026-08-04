@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "npm run build --prefix client",
     "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "install:all": "npm install && npm install --prefix server && npm install --prefix client",
     "db:init": "npm run db:init --prefix server",
-    "start": "npm run start --prefix server"
+    "start": "npm run start --prefix server",
+    "start:lan": "npm run build && PORT=5173 AI_DELAY_MS=200 npm run start --prefix server"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

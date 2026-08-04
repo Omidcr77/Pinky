@@ -1,5 +1,4 @@
-const defaultHost = typeof window === "undefined" ? "localhost" : window.location.hostname;
-const API_URL = import.meta.env.VITE_API_URL || `http://${defaultHost}:4000`;
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 export async function api(path, options = {}) {
   const res = await fetch(`${API_URL}${path}`, {
